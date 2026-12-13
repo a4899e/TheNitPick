@@ -37,7 +37,7 @@ Everything is standard-library Python (3.9+) plus git and the Codex CLI. It runs
    If the user already committed the work, run it on the branch's commits instead. With no target, `/code-review` covers commits ahead of upstream plus anything uncommitted. Then go straight to step 5 if nothing new needs committing.
 4. **Commit.** Every pre-commit hook must pass. Never use `--no-verify`. Never start Codex on a commit whose hooks failed.
 5. **Codex review, cycle N.**
-   - Wrap it in `cycle-start SEL --reviewer codex --model gpt-6.1-sol --effort high --sha <HEAD>` / `cycle-end SEL --tokens <n>`. `<n>` is the `=== tokens=` line the wrapper appends to the output file, taken from Codex's own `tokens used` total.
+   - Wrap it in `cycle-start SEL --reviewer codex --model gpt-6.3-astra --effort high --sha <HEAD>` / `cycle-end SEL --tokens <n>`. `<n>` is the `=== tokens=` line the wrapper appends to the output file, taken from Codex's own `tokens used` total.
    - Run `scripts/codex_review.py` (see "Running Codex").
    - Each cycle reviews the whole branch against the base, never just the newest commit, because a fix can break code it didn't touch.
    - Codex never sees the ledger. It stays fresh and blind. Earlier findings appear only as a list of commit SHAs, each with a one-line description, which Claude writes into `--context-file`.
@@ -132,7 +132,7 @@ The wrapper:
   - `--ignore-rules` stops user and project execpolicy rules from loading.
   - Memories are disabled, and `--ephemeral` persists no session.
   - Auto-approval is never enabled.
-- **Uses the agreed model.** gpt-6.1-sol at high effort, via `-m` and `-c model_reasoning_effort`. The user chose high over xhigh because xhigh costs a lot more without adding much. Ask before using xhigh for a particularly risky change.
+- **Uses the agreed model.** gpt-6.3-astra at high effort, via `-m` and `-c model_reasoning_effort`. The user chose high over xhigh because xhigh costs a lot more without adding much. Ask before using xhigh for a particularly risky change.
 - **Uses the Review Agent.** It invokes Codex's `$review-agent` skill (`~/.codex/skills/.system/review-agent/`), which Codex never invokes implicitly. The prompt points Codex at the committed diff and `CLAUDE.md`, and asks for the exact command and output behind any finding that came from running code.
 - **Reports Codex's edits.** After the run, it appends every file Codex created, changed or deleted in the worktree to the output file. It compares content hashes, plus file modes on Linux and macOS. Only interpreter caches (`__pycache__`, `.pytest_cache`) are exempt. The report has three parts, most important first:
   - **`=== REVIEWER CHANGED THE REVIEWED TREE`**: files from the reviewed commit that Codex changed or deleted, or a moved HEAD, each listed. This is the warning sign. Read each one, and never carry it over. Otherwise the line reads `=== reviewed tree unchanged by reviewer`.
@@ -186,7 +186,7 @@ Log every run, including abandoned ones (`run-end --outcome abandoned`), so the 
 All review below ran locally, and every finding was addressed before the branch was pushed.
 "Addressed" means fixed, or declined on evidence. It does not mean the code is known to be clean.
 
-**Reviewed:** `<head SHA>` vs `<base>` · Codex Review Agent (gpt-6.1-sol, high) · <k> cycle(s) · `/code-review high` pre-commit · metrics run #<id>
+**Reviewed:** `<head SHA>` vs `<base>` · Codex Review Agent (gpt-6.3-astra, high) · <k> cycle(s) · `/code-review high` pre-commit · metrics run #<id>
 
 **Findings**
 | # | Reviewer · cycle | Severity (reviewer → ours) | Finding | Resolution | Commit |
