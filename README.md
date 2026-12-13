@@ -129,7 +129,7 @@ When a bug the loop missed turns up later in CI, a human review or production, r
 
 | What | Default | Change it |
 |---|---|---|
-| Codex model and effort | `gpt-6.1-sol`, `high` | `--model` / `--effort` on `codex_review.py`; edit `SKILL.md` to change the default |
+| Codex model and effort | `gpt-6.3-astra`, `high` | `--model` / `--effort` on `codex_review.py`; edit `SKILL.md` to change the default |
 | Max Codex cycles | 5 | `SKILL.md` |
 | Base branch | `origin/main` | `--base`; Claude uses your repo's default branch |
 | Metrics database | `~/.thenitpick/metrics.db` | `THENITPICK_DB` |

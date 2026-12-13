@@ -524,7 +524,7 @@ def main() -> None:
     group.add_argument("--recheck-file")
     parser.add_argument("--link", action="append", default=[])
     parser.add_argument("--codex")
-    parser.add_argument("--model", default="gpt-6.1-sol")
+    parser.add_argument("--model", default="gpt-6.3-astra")
     parser.add_argument("--effort", default="high")
     parser.add_argument("--keep", action="store_true")
     args = parser.parse_args()
